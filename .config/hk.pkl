@@ -1,0 +1,43 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+// The Node tools come from the workspace's node_modules, so every step runs them through yarn.
+local yarn = List("yarn")
+
+// Shared by `hk check`, `hk fix` and the pre-commit hook.
+steps {
+	["prettier"] = (Builtins.prettier) {
+		prefix = yarn
+		// release-please writes the changelogs.
+		exclude = List("**/CHANGELOG.md")
+	}
+	// Each package has its own eslint config, so eslint runs once per package.
+	["eslint"] = (Builtins.eslint) {
+		prefix = yarn
+		workspace_indicator = "eslint.config.ts"
+		dir = "{{workspace}}"
+	}
+	["sort-package-json"] = (Builtins.sort_package_json) {
+		prefix = yarn
+	}
+	// shellcheck and shfmt come from mise, not node_modules, so they run without yarn.
+	["shellcheck"] = Builtins.shellcheck
+	["shfmt"] = Builtins.shfmt
+}
+
+hooks {
+	["pre-commit"] {
+		fix = true
+		steps {
+			["yarn-dedupe"] {
+				glob = List("**/package.json", "yarn.lock")
+				check = "yarn dedupe --check"
+			}
+		}
+	}
+	["commit-msg"] {
+		steps {
+			["conventional-commit"] = Builtins.check_conventional_commit
+		}
+	}
+}
