@@ -1,0 +1,1 @@
+# Tool versions live in .config/mise.toml. CI (app-stack-v1) requires this file to exist.
