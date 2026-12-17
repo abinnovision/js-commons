@@ -52,15 +52,6 @@
 		"lint:check": "eslint 'src/**/*.{ts,js}'",
 		"lint:fix": "eslint --fix 'src/**/*.{ts,js}'"
 	},
-	"lint-staged": {
-		"src/**/*.{ts,js}": [
-			"prettier --write",
-			"eslint --fix"
-		],
-		"{**/*,*}.{md,json,json5,yaml,yml}": [
-			"prettier --write"
-		]
-	},
 	"prettier": "./dist/index.mjs",
 	"devDependencies": {
 		"@internal/tsconfig": "workspace:^",

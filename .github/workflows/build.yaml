@@ -25,8 +25,7 @@ jobs:
       id-token: write
     with:
       prerelease-channel: "beta"
-      # There are no tests currently
-      test-types: ""
+      test-types: "unit"
 
   publish-npm:
     name: Publish npm

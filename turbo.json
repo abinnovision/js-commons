@@ -15,6 +15,7 @@
 		"format:fix": {},
 		"format:check": {},
 		"lint:fix": {},
-		"lint:check": {}
+		"lint:check": {},
+		"test-unit": {}
 	}
 }
