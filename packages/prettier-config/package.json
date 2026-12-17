@@ -55,12 +55,12 @@
 	"prettier": "./dist/index.mjs",
 	"devDependencies": {
 		"@internal/tsconfig": "workspace:^",
-		"@types/node": "^26.1.1",
+		"@types/node": "^26.6.12",
 		"@types/prettier": "^3.0.0",
-		"eslint": "^10.7.0",
-		"prettier": "^3.9.5",
-		"tsdown": "^0.22.5",
-		"typescript": "^5.9.3"
+		"eslint": "^10.17.0",
+		"prettier": "^3.10.2",
+		"tsdown": "^0.23.10",
+		"typescript": "^7.0.2"
 	},
 	"peerDependencies": {
 		"prettier": "^2.4.0 || ^3.0.0"
